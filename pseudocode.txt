@@ -1,0 +1,31 @@
+BEGIN
+  set INPUT_FILE = "CSC450_CT5_mod5.txt"
+  set OUTPUT_FILE = "CSC450-mod5-reverse.txt"
+
+  IF INPUT_FILE does not exist THEN
+      print error and exit (must use the provided file as seed)
+  ENDIF
+
+  // Append user text
+  print instruction: "Enter text to append; submit an empty line to finish."
+  open INPUT_FILE for append (text/binary, append mode)
+  REPEAT
+      read a line from user
+      IF line is empty THEN break
+      write line + newline to INPUT_FILE
+  UNTIL done
+  close INPUT_FILE
+
+  // Reverse all characters of the full (now-updated) input file
+  open INPUT_FILE for read (binary)
+  read entire contents into STRING S
+  close INPUT_FILE
+
+  reverse characters of S in place
+
+  open OUTPUT_FILE for write (binary, truncate)
+  write S to OUTPUT_FILE
+  close OUTPUT_FILE
+
+  print "Done" with paths to both files
+END
